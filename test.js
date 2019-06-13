@@ -8,7 +8,7 @@ var tester = require('acme-challenge-test');
 var zone = process.argv[2];
 var challenger = require('./index.js').create({
 	apiKey: process.argv[3],
-	domain:zone
+	domain: zone
 });
 
 // The dry-run tests can pass on, literally, 'example.com'
@@ -19,7 +19,7 @@ tester
 	.test('dns-01', domain, challenger)
 	.then(function() {
 		console.info('PASS', domain);
-    ///*
+		///*
 		domain = 'foo.' + zone;
 
 		return tester
@@ -34,7 +34,7 @@ tester
 					console.info('PASS', domain);
 				});
 			});
-      //*/
+		//*/
 	})
 	.catch(function(e) {
 		console.error(e.message);
