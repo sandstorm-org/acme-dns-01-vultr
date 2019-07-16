@@ -13,12 +13,12 @@ npm install --save acme-dns-01-vultr@3.x
 
 # Usage
 
-First you create an instance with your credentials:
+First you create an instance with your API token:
 
 ```js
 var dns01 = require('acme-dns-01-vultr').create({
 	baseUrl: 'https://api.vultr.com/v1/dns', // default
-	apiKey: 'xxxx'
+	token: 'xxxx'
 });
 ```
 
@@ -52,18 +52,18 @@ See the [ACME.js](https://git.rootprojects.org/root/acme-v2.js) for more details
 
 ```js
 dns01
-  .set({
-    identifier: { value: 'foo.example.com' },
-    wildcard: false,
-    dnsHost: '_acme-challenge.foo.example.com',
-    dnsAuthorization: 'xxx_secret_xxx'
-  })
-  .then(function () {
-    console.log("TXT record set");
-  })
-  .catch(function () {
-    console.log("Failed to set TXT record");
-  });
+	.set({
+		identifier: { value: 'foo.example.com' },
+		wildcard: false,
+		dnsHost: '_acme-challenge.foo.example.com',
+		dnsAuthorization: 'xxx_secret_xxx'
+	})
+	.then(function() {
+		console.log('TXT record set');
+	})
+	.catch(function() {
+		console.log('Failed to set TXT record');
+	});
 ```
 
 See [acme-dns-01-test](https://git.rootprojects.org/root/acme-dns-01-test.js)

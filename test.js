@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 'use strict';
 
-// https://git.rootprojects.org/root/acme-dns-01-test.js
-var tester = require('acme-dns-01-test');
+// See https://git.coolaj86.com/coolaj86/acme-challenge-test.js
+var tester = require('acme-challenge-test');
+require('dotenv').config();
 
 // Usage: node ./test.js example.com xxxxxxxxx
-var zone = process.argv[2];
+var zone = process.argv[2] || process.env.ZONE;
 var challenger = require('./index.js').create({
-	apiKey: process.argv[3]
+	token: process.argv[3] || process.env.TOKEN
 });
 
 // The dry-run tests can pass on, literally, 'example.com'
@@ -18,7 +19,6 @@ tester
 		console.info('PASS', zone);
 	})
 	.catch(function(e) {
-		console.info('FAIL', zone);
 		console.error(e.message);
 		console.error(e.stack);
 	});
